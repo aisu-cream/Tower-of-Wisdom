@@ -5,8 +5,11 @@ using UnityEngine;
 public class Entity : MonoBehaviour, IEntity {
 
     [SerializeField] float maxHealth;
+    [SerializeField] float maxMana;
 
     float health;
+    float mana;
+    float vajra;
     bool dead;
 
     [SerializeField] EntityLayerMask entityMask;
@@ -19,18 +22,32 @@ public class Entity : MonoBehaviour, IEntity {
     void Awake() {
         controller = GetComponent<EntityController>();
         health = maxHealth;
+        mana = maxMana;
+        vajra = 0f;
     }
 
     public float GetHealth() {
         return health;
     }
+    public float GetMana()
+    {
+        return mana;
+    }
+    public float GetVajra()
+    {
+        return vajra;
+    }
 
     public bool IsAlive() {
         return health > 0;
     }
-    
+
     public float GetInitialHealth() {
         return maxHealth;
+    }
+    public float GetInitialMana()
+    {
+        return maxMana;
     }
 
     EntityLayerMask IEntity.GetType() {
@@ -86,12 +103,23 @@ public class Entity : MonoBehaviour, IEntity {
     }
 
     public void TakeDamage(float damage) {
-        health -= damage;
+        //health -= damage;
+
+        // vajra-compliant dmg tracking
+        float diff = vajra - damage;
+
+        if (diff > 0)
+            vajra -= damage;
+        else
+        {
+            vajra = 0;
+            health -= Mathf.Abs(diff);
+        }
 
         if (IsAlive())
-            Debug.Log(health);
-        else if (!dead)
-            Die();
+                Debug.Log(health);
+            else if (!dead)
+                Die();
     }
 
     public void HealHealth(float amount) {
