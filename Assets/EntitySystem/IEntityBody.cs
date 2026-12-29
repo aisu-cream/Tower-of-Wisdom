@@ -18,7 +18,7 @@ namespace Assets.EntitySystem {
         Bounds Bounds { get; }
 
         ApplyResult Apply(IEffect effect);
-        bool TryGet<T>(out T module) where T : class, IEntityBodyModule;
+        bool TryGet<T>(out T module) where T : class, IBodyModule;
 
     }
 
