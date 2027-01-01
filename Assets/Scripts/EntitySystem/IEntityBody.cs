@@ -1,10 +1,6 @@
 using UnityEngine;
 
-namespace Assets.EntitySystem {
-
-    public interface IEffect {
-
-    }
+namespace Assets.Scripts.EntitySystem {
 
     public enum ApplyResult {
         Success,
@@ -13,9 +9,9 @@ namespace Assets.EntitySystem {
 
     public interface IEntityBody {
 
-        Vector3 Position { get; }
-        Vector3 Velocity { get; }
-        Bounds Bounds { get; }
+        Vector3 Position();
+        Vector3 Velocity();
+        Bounds Bounds();
 
         ApplyResult Apply(IEffect effect);
         bool TryGet<T>(out T module) where T : class, IBodyModule;
